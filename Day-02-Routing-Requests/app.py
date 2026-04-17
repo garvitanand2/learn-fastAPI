@@ -1,7 +1,6 @@
 from enum import Enum
-
 from fastapi import FastAPI, Path, Query
-
+from typing import Optional
 
 app = FastAPI(title="Day 02 - Routing and Requests")
 
@@ -57,7 +56,7 @@ async def get_prompt(
 @app.get("/search")
 async def search_prompts(
     q: str = Query(..., min_length=2),
-    tag: str | None = Query(default=None),
+    tag: Optional[str] = Query(default=None),
     skip: int = Query(default=0, ge=0),
     limit: int = Query(default=10, ge=1, le=25),
 ) -> dict[str, object]:
